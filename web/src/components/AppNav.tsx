@@ -3,7 +3,7 @@ type Props = {
   /** Breadcrumb current segment — army accent per design spec */
   accentColor?: string;
   /** When on home, which section is active */
-  homeMode?: "matrix" | "pool";
+  homeMode?: "matrix" | "pool" | "close";
   onHome: () => void;
 };
 
@@ -35,6 +35,13 @@ export function AppNav({ currentArmy, accentColor, homeMode, onHome }: Props) {
               /
             </span>
             <span className="font-medium text-stone-300">Pool calculator</span>
+          </>
+        ) : homeMode === "close" ? (
+          <>
+            <span className="text-stone-600" aria-hidden>
+              /
+            </span>
+            <span className="font-medium text-stone-300">Close matches</span>
           </>
         ) : null}
       </div>

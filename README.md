@@ -13,7 +13,11 @@ npm run sync-stats   # copy ../armiesStats.json → public/ + generates public/d
 npm run dev
 ```
 
-Open the app at **http://localhost:5173/hex-stats/** (Vite `base` is `/hex-stats/` for GitHub Pages).
+Open the app at **http://localhost:5173/hex-stats/** (Vite `base` is `/hex-stats/` for GitHub Pages). Dev and preview ports come from the `DISP_PORT` environment variable when set (strict, fails if taken); otherwise Vite's defaults 5173 / 4173 apply.
+
+The home page has three tabs: **Browse matrix**, **Pool calculator** and **Close matches** (the 100 most balanced matchups, closest to 50% win rate first, with a minimum-games filter).
+
+Tests: `npm test` (Vitest unit tests) and `npm run test:e2e` (Playwright, builds and previews on `DISP_PORT` or a free port; screenshots go to `web/test-results/screenshots/`).
 
 Build: `npm run build`, preview: `npm run preview` (preview at **http://localhost:4173/hex-stats/**).
 

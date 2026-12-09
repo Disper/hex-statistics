@@ -3,13 +3,42 @@ import { useArmiesStats } from "./hooks/useArmiesStats";
 import { AppNav } from "./components/AppNav";
 import { ArmyGrid } from "./components/ArmyGrid";
 import { ArmyStatsView } from "./components/ArmyStatsView";
+import { CloseMatchesView } from "./components/CloseMatchesView";
 import { PoolCalculatorView } from "./components/PoolCalculatorView";
 import { getArmyAccent } from "./data/armyAccents";
 import { sortArmiesByDisplayOrder } from "./data/armyOrder";
 import { FooterAuthorAttribution } from "./components/FooterAuthorAttribution";
 import { APP_VERSION_DISPLAY } from "./version";
 
-type HomeTab = "matrix" | "pool";
+type HomeTab = "matrix" | "pool" | "close";
+
+function TabButton({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={active}
+      onClick={onClick}
+      className={[
+        "flex-1 rounded-lg px-2 sm:px-4 py-2.5 text-sm font-semibold transition-all duration-200",
+        "focus:outline-none focus:ring-2 focus:ring-white/20",
+        active
+          ? "bg-stone-800 text-stone-100 shadow-sm border border-stone-600"
+          : "text-stone-500 hover:text-stone-300 border border-transparent",
+      ].join(" ")}
+    >
+      {children}
+    </button>
+  );
+}
 
 export default function App() {
   const state = useArmiesStats();
@@ -78,42 +107,23 @@ export default function App() {
             role="tablist"
             aria-label="Statistics mode"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={homeTab === "matrix"}
-              onClick={() => setHomeTab("matrix")}
-              className={[
-                "flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-200",
-                "focus:outline-none focus:ring-2 focus:ring-white/20",
-                homeTab === "matrix"
-                  ? "bg-stone-800 text-stone-100 shadow-sm border border-stone-600"
-                  : "text-stone-500 hover:text-stone-300 border border-transparent",
-              ].join(" ")}
-            >
+            <TabButton active={homeTab === "matrix"} onClick={() => setHomeTab("matrix")}>
               Browse matrix
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={homeTab === "pool"}
-              onClick={() => setHomeTab("pool")}
-              className={[
-                "flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-200",
-                "focus:outline-none focus:ring-2 focus:ring-white/20",
-                homeTab === "pool"
-                  ? "bg-stone-800 text-stone-100 shadow-sm border border-stone-600"
-                  : "text-stone-500 hover:text-stone-300 border border-transparent",
-              ].join(" ")}
-            >
+            </TabButton>
+            <TabButton active={homeTab === "pool"} onClick={() => setHomeTab("pool")}>
               Pool calculator
-            </button>
+            </TabButton>
+            <TabButton active={homeTab === "close"} onClick={() => setHomeTab("close")}>
+              Close matches
+            </TabButton>
           </div>
 
           {homeTab === "matrix" ? (
             <ArmyGrid armyNames={armyNames} onSelect={setSelectedArmy} />
-          ) : (
+          ) : homeTab === "pool" ? (
             <PoolCalculatorView data={data} armyNames={armyNames} />
+          ) : (
+            <CloseMatchesView data={data} onSelectArmy={setSelectedArmy} />
           )}
 
           <footer className="mt-12 pt-8 border-t border-stone-800">
